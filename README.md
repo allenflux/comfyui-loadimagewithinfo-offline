@@ -1,41 +1,70 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Load Image with Info · 读写图像时保留拍摄信息和文件属性"></h1>
+# Load Image with Info
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-读取图像时同时取出文件名、尺寸、格式、DPI 和 EXIF。保存时可沿用指定的原始信息，也可单独调整输出格式和压缩质量。
+## 简介
 
-## 使用示例
+读取图像时同时取出文件名、尺寸、格式、DPI 和 EXIF。
 
-![读取原始照片 → 提取文件名与拍摄信息 → 选择输出格式和质量 → 保存并核对元数据](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 读取文件名、图像格式、DPI 和 EXIF
+- 直接输出宽高、长边、短边和文件大小
+- 保存时可沿用原格式或单独设置格式和质量
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Save Image With Info](#node-2) · `format`  
+  `original` · `avif` · `webp` · `jpg` · `png` · `tiff`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 2 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>保存照片时保留拍摄信息</summary>
+
+相关节点　[Load Image With Info](#node-1) · [Save Image With Info](#node-2)
+
+![保存照片时保留拍摄信息](docs-cn/art/workflow.svg)
+
+![Load Image With Info 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Load Image With Info](#node-1)。
+
+加载照片时同步读取文件名、尺寸和拍摄信息。需要沿用原始信息时，把相应输出接到保存节点，再选择新文件的格式和压缩质量。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-loadimagewithinfo-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Load Image With Info**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Load Image With Info`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Load Image With Info](#node-1) | `LoadImageWithInfo` | 1 / 0 | `IMAGE` · `MASK` · `STRING` … |
-| [Save Image With Info](#node-2) | `SaveImageWithInfo` | 9 / 0 | 执行终点 |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### Load Image With Info
+<details>
+<summary>Load Image With Info</summary>
 
 工作流标识 `LoadImageWithInfo`　·　菜单 `image`
 
@@ -56,9 +85,12 @@ comfy node install comfyui-loadimagewithinfo-offline@1.0.4 --mode local --no-dep
 | 输出 10 | `file_size` | `INT` | 整数 |
 | 输出 11 | `exif` | `STRING` | 文本 |
 
+</details>
+
 <a name="node-2"></a>
 
-### Save Image With Info
+<details>
+<summary>Save Image With Info</summary>
 
 工作流标识 `SaveImageWithInfo`　·　菜单 `image`
 
@@ -78,13 +110,13 @@ comfy node install comfyui-loadimagewithinfo-offline@1.0.4 --mode local --no-dep
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
